@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:title" content="Evreilor Deportați 55 · machetă">
+<meta property="og:description" content="Apartamentele pe randările clădirii, cu plan, preț și WhatsApp. Machetă pentru EAS|Residence.">
+<meta property="og:image" content="https://whoisonica.github.io/evreilor-deportati-55/img/strada-seara.jpg">
+<meta property="og:url" content="https://whoisonica.github.io/evreilor-deportati-55/">
+<meta property="og:type" content="website">
+<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Evreilor Deportați 55 · machetă</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&display=swap">
+<style>
+/* Layout: the client's own page. White ground, Lato, their teal. Render on the left, price list or apartment on the right. */
+:root {
+  color-scheme: light;
+  --ink: #3b3b3b; --soft: #6e6e6e; --line: #e2e2e2; --ground: #fff; --wash: #f7f7f7;
+  --teal: #058ea0; --teal-dark: #04727f; --sold: #c0362c; --wa: #1faa59;
+  --sans: 'Lato', 'Helvetica Neue', Arial, sans-serif;
+}
+* { box-sizing: border-box; }
+body { background: var(--ground); color: var(--ink); font: 400 16px/1.55 var(--sans); -webkit-font-smoothing: antialiased; }
+::selection { background: var(--teal); color: #fff; }
+button, select { font: inherit; color: inherit; }
+button { background: none; border: 0; padding: 0; cursor: pointer; }
+:focus-visible { outline: 2px solid var(--teal); outline-offset: 2px; }
+a { color: var(--teal-dark); text-underline-offset: 3px; }
+
+.wrap { max-width: 1320px; margin: 0 auto; padding-block: 0 56px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.note { font-size: 13px; color: var(--soft); text-align: center; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.masthead { display: flex; justify-content: center; padding: 18px 0 22px; }
+.masthead img { width: 105px; height: 56px; }
+
+.brand { font-weight: 300; font-size: 22px; color: var(--teal); letter-spacing: .01em; line-height: 1; margin: 0 0 6px; }
+.brand span { padding: 0 .3em; }
+h1, h2 { font-weight: 700; text-transform: uppercase; color: var(--ink); margin: 0; line-height: 1.15; text-wrap: balance; }
+h1 { font-size: 30px; }
+h2 { font-size: 26px; }
+.count { margin: 6px 0 0; color: var(--soft); }
+
+.cols { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr); gap: 40px; margin-top: 26px; align-items: start; }
+.stage { position: sticky; top: 16px; min-width: 0; }
+
+.bar { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; flex-wrap: wrap; border-bottom: 1px solid var(--line); }
+.tabs { display: flex; gap: 26px; }
+.tabs button { font-size: 14px; letter-spacing: .04em; text-transform: uppercase; color: #767676; padding: 10px 0 9px; border-bottom: 3px solid transparent; margin-bottom: -1px; }
+.tabs button:hover { color: var(--ink); }
+.tabs button[aria-pressed="true"] { color: var(--ink); border-bottom-color: var(--teal); }
+
+.scene { position: relative; overflow: hidden; aspect-ratio: 1200 / 698; margin-top: 14px; background: var(--wash); }
+.cam { position: absolute; left: 0; top: 0; width: 100%; }
+.cam img { display: block; width: 100%; height: auto; }
+.cam .day { position: absolute; inset: 0; transition: opacity 1.6s cubic-bezier(.16, 1, .3, 1); }
+.scene.evening .day { opacity: 0; }
+.cam svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.off { opacity: var(--off, 1); transition: opacity .9s cubic-bezier(.16, 1, .3, 1); }
+.win { fill: none; stroke: #fff; stroke-width: 1.5; vector-effect: non-scaling-stroke; opacity: 0; transition: opacity .2s; }
+.win.show { opacity: .95; }
+
+.tag { position: absolute; transform: translate(-50%, -50%); background: var(--teal); color: #fff; font-weight: 700; font-size: 12px; line-height: 1; letter-spacing: .04em; padding: 5px 7px; white-space: nowrap; transition: background .2s, opacity .2s; }
+.tag::after { content: ""; position: absolute; inset: -7px; }
+.tag small { font-size: 10px; font-weight: 700; letter-spacing: .06em; margin-left: 6px; }
+.tag:hover, .tag.hot { background: var(--teal-dark); }
+.tag[data-s="vandut"] { background: #fff; color: var(--sold); box-shadow: inset 0 0 0 1px var(--sold); }
+.tag[data-s="rezervat"] { background: #fff; color: var(--teal-dark); box-shadow: inset 0 0 0 1px var(--teal); }
+.scene.picked .tag:not(.on) { opacity: .72; }
+.tag.on { box-shadow: 0 0 0 2px #fff; }
+.tag.on[data-s="vandut"] { box-shadow: inset 0 0 0 1px var(--sold), 0 0 0 2px #fff; }
+.tag.on[data-s="rezervat"] { box-shadow: inset 0 0 0 1px var(--teal), 0 0 0 2px #fff; }
+
+.caption { margin: 10px 0 0; font-size: 15px; color: var(--soft); min-height: 1.55em; }
+.caption b { color: var(--ink); }
+
+.side { min-width: 0; }
+table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; margin-top: 8px; }
+th { font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--soft); text-align: left; padding: 10px 0; border-bottom: 1px solid var(--line); }
+td { padding: 11px 0; border-bottom: 1px solid var(--line); }
+th.n, td.n { text-align: right; }
+tbody tr { cursor: pointer; }
+tbody tr:hover td, tbody tr.hot td { background: var(--wash); }
+td button { font-weight: 700; color: var(--teal-dark); padding: 0 6px 0 0; }
+tr[data-s="vandut"] td, tr[data-s="vandut"] td button { color: #767676; }
+.st { font-size: 12px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+.st[data-s="vandut"] { color: var(--sold); }
+.st[data-s="rezervat"] { color: var(--teal-dark); }
+.empty { color: var(--soft); padding: 18px 0; }
+
+.back { color: var(--teal-dark); font-size: 15px; margin-bottom: 18px; }
+.back:hover { text-decoration: underline; text-underline-offset: 3px; }
+.sub { margin: 6px 0 0; }
+.price { margin: 16px 0 0; font-size: 22px; font-weight: 700; }
+.price small { font-size: 15px; font-weight: 400; color: var(--soft); }
+.areas { margin: 4px 0 0; color: var(--soft); }
+.plans { margin-top: 12px; display: grid; gap: 4px 16px; }
+.plans.two { grid-template-columns: 1fr 1fr; }
+.plans figure { margin: 0; }
+.plans img { display: block; width: 100%; max-width: 360px; height: auto; }
+.plans figcaption { font-size: 13px; color: var(--soft); text-transform: uppercase; letter-spacing: .05em; }
+.wa { display: inline-block; background: var(--wa); color: #fff; font-weight: 700; text-decoration: none; padding: 13px 22px; margin-top: 16px; }
+.wa:hover { background: #17924b; }
+.msg { margin: 8px 0 0; font-size: 14px; color: var(--soft); }
+.others { margin: 16px 0 0; }
+.others button { color: var(--teal-dark); font-weight: 700; margin-right: 12px; }
+.others button:hover { text-decoration: underline; text-underline-offset: 3px; }
+.admin { margin-top: 28px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 15px; }
+.admin label { font-weight: 700; margin-right: 10px; }
+.admin select { padding: 7px 10px; border: 1px solid #bdbdbd; background: #fff; border-radius: 0; }
+.admin p { margin: 8px 0 0; font-size: 13px; color: var(--soft); }
+
+footer { margin-top: 48px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 13px; color: var(--soft); display: flex; justify-content: space-between; gap: 8px 32px; flex-wrap: wrap; }
+footer p { margin: 0; max-width: 78ch; }
+
+@media (max-width: 900px) {
+  h1 { font-size: 24px; } h2 { font-size: 22px; }
+  .cols { grid-template-columns: minmax(0, 1fr); gap: 22px; margin-top: 18px; }
+  .stage { top: 0; background: var(--ground); padding-bottom: 6px; z-index: 2; }
+  .tabs { gap: 18px; } .tabs button { font-size: 13px; }
+  #scene-curte { aspect-ratio: 820 / 600; }
+  #scene-curte .cam { width: 146.34%; left: -23.17%; top: -8.33%; }
+  #scene-strada { aspect-ratio: 980 / 698; }
+  #scene-strada .cam { width: 122.45%; left: -11.22%; }
+  .tag { font-size: 10px; padding: 4px 5px; }
+  .tag small { display: none; }
+  .caption { font-size: 14px; }
+}
+@media (prefers-reduced-motion: reduce) { .cam .day, .off, .win, .tag { transition: none; } }
+</style>
+
+</head>
+<body>
+<div class="wrap">
+  <p class="note">Machetă făcută de Andrei Onica pentru EAS|Residence. Nu este site-ul oficial.</p>
+  <div class="masthead"><img src="img/logo.png" width="105" height="56" alt="EAS | Residence"></div>
+
+  <p class="brand">EAS<span>|</span>Residence</p>
+  <h1>Evreilor Deportați 55</h1>
+  <p class="count"><span id="n-free"></span> din 16 apartamente sunt disponibile.</p>
+
+  <div class="cols">
+    <div class="stage">
+      <div class="bar">
+        <div class="tabs" id="views">
+          <button type="button" data-view="curte" id="tab-curte">Curtea interioară</button>
+          <button type="button" data-view="strada" id="tab-strada">Fațada la stradă</button>
+        </div>
+        <div class="tabs" id="times" hidden>
+          <button type="button" data-time="zi">Zi</button>
+          <button type="button" data-time="seara">Seară</button>
+        </div>
+      </div>
+      <div class="scene" id="scene-curte">
+        <div class="cam"><img src="img/curte.jpg" width="1200" height="698" alt="Curtea interioară, văzută de sus."></div>
+      </div>
+      <div class="scene" id="scene-strada" hidden>
+        <div class="cam">
+          <img src="img/strada-seara.jpg" width="1200" height="698" alt="Fațada la stradă, seara.">
+          <img class="day" src="img/strada-zi.jpg" width="1200" height="698" alt="Fațada la stradă, ziua.">
+        </div>
+      </div>
+      <p class="caption" id="caption"></p>
+    </div>
+
+    <div class="side" id="side">
+      <div id="list">
+        <h2>Apartamente</h2>
+        <div class="bar">
+          <div class="tabs" id="filters">
+            <button type="button" data-f="libere">Disponibile</button>
+            <button type="button" data-f="2">2 camere</button>
+            <button type="button" data-f="3">3 camere</button>
+            <button type="button" data-f="toate">Toate</button>
+          </div>
+        </div>
+        <table>
+          <thead><tr><th scope="col">Apartament</th><th scope="col">Camere</th><th scope="col" class="n">Suprafață utilă</th><th scope="col" class="n">Preț + TVA</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table>
+        <p class="empty" id="empty" hidden>Niciun apartament aici.</p>
+      </div>
+      <div id="detail" hidden></div>
+    </div>
+  </div>
+
+  <footer>
+    <p>Prețurile, suprafețele, planurile și stările sunt cele de pe easresidence.ro din 18 decembrie 2026. Randările sunt cele de pe site, nemodificate. Poziția etichetelor pe clădire este aproximativă. Stările schimbate aici nu se salvează.</p>
+    <p>Andrei Onica · 0771 603 816</p>
+  </footer>
+</div>
+
+<script>
+const WA = '40730909611', IW = 1200, IH = 698;
+// at = where the tag sits; r = window rectangles, p = polygons; all in pixels of the 1200×698 render.
+const SCENES = {
+  curte: { units: {
+    'AP 2': { at: [719, 128], r: [[690,144,748,212],[596,154,634,202]] },
+    'AP 8': { at: [557, 160], r: [[530,176,584,248]] },
+    'AP 7': { at: [448, 262], r: [[474,246,516,304]] },
+    'AP 1': { at: [612, 268], r: [[532,252,582,312]] },
+    'RH 3': { at: [614, 318], r: [[586,278,622,350]] },
+    'RH 4': { at: [557, 386], r: [[534,316,582,366]] },
+    'RH 1': { at: [716, 280], r: [[690,218,744,262],[640,246,678,302]] },
+    'AP 5': { at: [840, 236], r: [[744,246,800,294],[806,252,864,322],[868,272,930,342]] },
+    'RH 5': { at: [764, 334], r: [[736,302,792,366],[796,326,852,382],[852,346,908,410]] },
+    'RH 2': { at: [790, 424], r: [[728,362,780,446],[800,394,840,454]] },
+    'AP 6': { at: [400, 304], r: [[360,324,440,384],[478,308,516,364]] } } },
+  strada: { off: 'img/strada-stins.jpg', units: {
+    'AP 4': { at: [400, 222], p: [[[176,246],[625,246],[625,346],[158,346]]] },
+    'AP 3': { at: [820, 222], p: [[[625,246],[1010,246],[1032,346],[625,346]]] },
+    'RH 6': { at: [330, 386], r: [[220,405,262,471],[309,405,350,471],[395,405,436,471]] },
+    'RH 7': { at: [594, 386], r: [[483,405,522,471],[559,405,630,471],[665,405,704,471]] },
+    'RH 8': { at: [862, 386], r: [[753,405,792,471],[843,405,888,471],[928,405,972,471]] },
+    'SP 1': { at: [380, 603], r: [] },
+    'SP 2': { at: [820, 603], r: [] } } }
+};
+// id, kind, floor, rooms, extra, su (m² utili), sc (m² construiți), price (€, fără TVA), status, view, plans [file, caption]
+const UNITS = [
+  ['RH 1','Apartament','Parter și mezanin',2,'pe două niveluri, cu terasă',106.13,123.6,248000,'liber','curte',[['rh2','Parter'],['rh2m','Mezanin']]],
+  ['RH 2','Apartament','Parter și mezanin',2,'pe două niveluri, cu terasă',85.5,102.72,184000,'liber','curte',[['rh1','Parter'],['rh1m','Mezanin']]],
+  ['RH 3','Apartament','Parter și mezanin',2,'pe două niveluri',76.5,93.37,177000,'liber','curte',[['rh3','Parter'],['rh3m','Mezanin']]],
+  ['RH 4','Apartament','Parter și mezanin',2,'pe două niveluri',108,129.78,261500,'liber','curte',[['rh4','Parter'],['rh4m','Mezanin']]],
+  ['RH 5','Apartament','Etajul 1',3,'cu logie',97.93,117.17,227000,'liber','curte',[['rh5','Etajul 1']]],
+  ['AP 1','Apartament','Etajul 1',2,'cu dressing',93.34,122.78,212500,'liber','curte',[['ap1','Etajul 1']]],
+  ['AP 2','Apartament','Etajul 2',3,'cu dressing',120.39,145.07,273500,'liber','curte',[['ap2','Etajul 2']]],
+  ['AP 5','Apartament','Etajul 2',3,'cu terasă',117.78,143.55,271500,'liber','curte',[['ap5','Etajul 2']]],
+  ['AP 7','Apartament','Etajul 2 și mezanin',2,'pe două niveluri',138.12,160.83,281800,'liber','curte',[['ap7','Etajul 2'],['ap7m','Mezanin']]],
+  ['AP 8','Apartament','Etajul 2 și mezanin',2,'pe două niveluri',101.8,126.34,240500,'liber','curte',[['ap8','Etajul 2'],['ap8m','Mezanin']]],
+  ['AP 6','Apartament','Etajul 1',3,'cu logie',145.24,179.39,306500,'vandut','curte',[['ap6','Etajul 1']]],
+  ['RH 6','Apartament','Etajul 1',2,'',70.32,84,175800,'vandut','strada',[['rh6','Etajul 1']]],
+  ['RH 7','Apartament','Etajul 1',2,'',63.23,72,158000,'vandut','strada',[['rh7','Etajul 1']]],
+  ['RH 8','Apartament','Etajul 1',2,'cu dressing',72.86,85,182000,'vandut','strada',[['rh8','Etajul 1']]],
+  ['AP 3','Apartament','Etajul 2',2,'cu terasă',90.69,105.72,190800,'vandut','strada',[['ap3','Etajul 2']]],
+  ['AP 4','Apartament','Etajul 2',3,'cu terasă',124.34,141.54,264500,'vandut','strada',[['ap4ev','Etajul 2']]],
+  ['SP 1','Spațiu comercial','Parter',0,'',103.05,null,null,'vandut','strada',[['sp1','Parter']]],
+  ['SP 2','Spațiu comercial','Parter',0,'',103.49,null,null,'vandut','strada',[['sp2','Parter']]]
+].map(([id,kind,floor,rooms,extra,su,sc,price,status,view,plans]) => ({ id, kind, floor, rooms, extra, su, sc, price, status, view, plans }));
+const BY = Object.fromEntries(UNITS.map(u => [u.id, u]));
+const LABEL = { liber: 'Disponibil', rezervat: 'Rezervat', vandut: 'Vândut' };
+const OFF = { liber: 0, rezervat: 0.6, vandut: 1 };   // how far the window light is turned down in the evening render
+
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs = {}, kids = []) => {
+  const n = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (k === 'text') n.textContent = v; else if (k === 'on') for (const [e, f] of Object.entries(v)) n.addEventListener(e, f); else n.setAttribute(k, v);
+  }
+  n.append(...kids.filter(Boolean)); return n;
+};
+const svg = (tag, attrs = {}) => { const n = document.createElementNS(NS, tag); for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, v); return n; };
+const nf = new Intl.NumberFormat('ro-RO', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+const m2 = v => nf.format(v) + ' m²';
+const eur = v => new Intl.NumberFormat('de-DE').format(v) + ' €';
+const rooms = u => u.rooms ? u.rooms + ' camere' : 'spațiu comercial';
+const pts = poly => poly.map(p => p.join(',')).join(' ');
+const polysOf = s => [...(s.r || []).map(([a, b, c, d]) => [[a, b], [c, b], [c, d], [a, d]]), ...(s.p || [])];
+
+let view = 'curte', time = 'seara', filter = 'libere', selected = null, hovered = null, seenStreet = false;
+const tags = {}, offs = {}, wins = {};
+
+for (const [name, sc] of Object.entries(SCENES)) {
+  const cam = document.querySelector('#scene-' + name + ' .cam');
+  const marks = svg('svg', { viewBox: `0 0 ${IW} ${IH}`, 'aria-hidden': 'true' });
+  let lights = null, defs = null;
+  if (sc.off) {
+    lights = svg('svg', { viewBox: `0 0 ${IW} ${IH}`, 'aria-hidden': 'true' }); defs = svg('defs'); lights.append(defs);
+    const soft = svg('filter', { id: 'soft', x: '-10%', y: '-10%', width: '120%', height: '120%' });
+    soft.append(svg('feGaussianBlur', { stdDeviation: '1.6' })); defs.append(soft);
+    cam.insertBefore(lights, cam.querySelector('.day'));
+  }
+  cam.append(marks);
+  for (const [id, s] of Object.entries(sc.units)) {
+    const polys = polysOf(s);
+    if (lights && polys.length) {
+      const mask = svg('mask', { id: 'm-' + id.replace(' ', ''), maskUnits: 'userSpaceOnUse', x: 0, y: 0, width: IW, height: IH });
+      const g = svg('g', { filter: 'url(#soft)' });
+      for (const p of polys) g.append(svg('polygon', { points: pts(p), fill: '#fff' }));
+      mask.append(g); defs.append(mask);
+      offs[id] = svg('image', { href: sc.off, width: IW, height: IH, mask: `url(#m-${id.replace(' ', '')})`, class: 'off' });
+      lights.append(offs[id]);
+    }
+    wins[id] = polys.map(p => { const n = svg('polygon', { points: pts(p), class: 'win' }); marks.append(n); return n; });
+    tags[id] = el('button', { class: 'tag', type: 'button', style: `left:${(s.at[0] / IW * 100).toFixed(2)}%;top:${(s.at[1] / IH * 100).toFixed(2)}%`,
+      on: { click: () => select(id), mouseenter: () => hover(id), mouseleave: () => hover(null), focus: () => hover(id), blur: () => hover(null) } });
+    cam.append(tags[id]);
+  }
+}
+
+const free = () => UNITS.filter(u => u.kind === 'Apartament' && u.status === 'liber').length;
+const line = u => `${u.floor}, ${rooms(u)}, ${m2(u.su)}` + (u.status === 'liber' && u.price ? `, ${eur(u.price)} + TVA` : u.status === 'liber' ? '' : `, ${LABEL[u.status].toLowerCase()}`);
+
+function paint() {
+  document.getElementById('n-free').textContent = free();
+  for (const b of document.querySelectorAll('#views button')) b.setAttribute('aria-pressed', b.dataset.view === view);
+  for (const b of document.querySelectorAll('#times button')) b.setAttribute('aria-pressed', b.dataset.time === time);
+  for (const b of document.querySelectorAll('#filters button')) b.setAttribute('aria-pressed', b.dataset.f === filter);
+  document.getElementById('times').hidden = view !== 'strada';
+  for (const name of Object.keys(SCENES)) {
+    const sc = document.getElementById('scene-' + name);
+    sc.hidden = name !== view;
+    sc.classList.toggle('picked', !!selected && BY[selected].view === name);
+  }
+  document.getElementById('scene-strada').classList.toggle('evening', time === 'seara');
+  for (const u of UNITS) {
+    const t = tags[u.id]; if (!t) continue;
+    t.dataset.s = u.status; t.classList.toggle('on', u.id === selected); t.classList.toggle('hot', u.id === hovered);
+    t.replaceChildren(u.id, ...(u.status === 'liber' ? [] : [el('small', { text: LABEL[u.status].toUpperCase() })]));
+    t.setAttribute('aria-label', `${u.kind} ${u.id}, ${LABEL[u.status].toLowerCase()}`);
+    if (offs[u.id]) offs[u.id].style.setProperty('--off', OFF[u.status]);
+    for (const w of wins[u.id] || []) w.classList.toggle('show', u.id === selected || u.id === hovered);
+  }
+  const shown = UNITS.filter(u => filter === 'toate' ? true : filter === 'libere' ? u.status === 'liber' : u.rooms === +filter)
+    .sort((a, b) => (a.status === 'vandut') - (b.status === 'vandut'));
+  document.getElementById('rows').replaceChildren(...shown.map(u => el('tr', { 'data-s': u.status, class: u.id === hovered ? 'hot' : '',
+    on: { click: () => select(u.id), mouseenter: () => hover(u.id, true), mouseleave: () => hover(null, true) } }, [
+    el('td', {}, [el('button', { type: 'button', text: u.id })]),
+    el('td', { text: u.rooms || '–' }),
+    el('td', { class: 'n', text: m2(u.su) }),
+    el('td', { class: 'n' }, [u.status === 'liber' ? (u.price ? eur(u.price) : '–') : el('span', { class: 'st', 'data-s': u.status, text: LABEL[u.status] })])
+  ])));
+  document.getElementById('empty').hidden = shown.length > 0;
+  const cap = document.getElementById('caption'), u = BY[hovered] || BY[selected];
+  if (u && u.view === view) cap.replaceChildren(el('b', { text: u.id }), ' · ' + line(u));
+  else cap.textContent = view === 'strada' && time === 'seara' ? 'Seara, ferestrele apartamentelor vândute sunt stinse.' : 'Alege un apartament de pe clădire sau din listă.';
+}
+
+// Hover only repaints the marks, never the table rows the pointer is resting on.
+function hover(id, fromRow) {
+  hovered = id;
+  for (const u of UNITS) {
+    if (tags[u.id]) tags[u.id].classList.toggle('hot', u.id === id);
+    for (const w of wins[u.id] || []) w.classList.toggle('show', u.id === selected || u.id === id);
+  }
+  if (!fromRow) for (const tr of document.querySelectorAll('#rows tr')) tr.classList.toggle('hot', tr.firstChild.textContent === id);
+  const cap = document.getElementById('caption'), u = BY[id] || BY[selected];
+  if (u && u.view === view) cap.replaceChildren(el('b', { text: u.id }), ' · ' + line(u));
+  else cap.textContent = view === 'strada' && time === 'seara' ? 'Seara, ferestrele apartamentelor vândute sunt stinse.' : 'Alege un apartament de pe clădire sau din listă.';
+}
+
+function detail() {
+  const box = document.getElementById('detail'), list = document.getElementById('list');
+  if (!selected) { box.hidden = true; list.hidden = false; return; }
+  const u = BY[selected], msg = `Bună, mă interesează ${u.id} de la Evreilor Deportați`;
+  const others = UNITS.filter(o => o.status === 'liber' && o.id !== u.id && o.kind === 'Apartament' && (!u.rooms || o.rooms === u.rooms));
+  const pick = el('select', { id: 'status', on: { change: e => { u.status = e.target.value; paint(); detail(); } } },
+    Object.entries(LABEL).map(([v, t]) => { const o = el('option', { value: v, text: t }); o.selected = v === u.status; return o; }));
+  box.replaceChildren(...[
+    el('button', { class: 'back', type: 'button', text: '‹ Toate apartamentele', on: { click: () => select(null) } }),
+    el('p', { class: 'brand' }, ['EAS', el('span', { text: '|' }), 'Residence']),
+    el('h2', { text: `${u.kind} ${u.id}` }),
+    el('p', { class: 'sub', text: [u.floor, u.rooms ? `${u.rooms} camere` : '', u.extra].filter(Boolean).join(', ') }),
+    u.status === 'liber'
+      ? (u.price ? el('p', { class: 'price' }, [eur(u.price) + ' ', el('small', { text: '+ TVA' })]) : null)
+      : el('p', { class: 'price' }, [el('span', { class: 'st', 'data-s': u.status, text: LABEL[u.status] })]),
+    el('p', { class: 'areas', text: `Suprafață utilă ${m2(u.su)}` + (u.sc ? ` · Suprafață construită ${m2(u.sc)}` : '') }),
+    el('div', { class: u.plans.length > 1 ? 'plans two' : 'plans' }, u.plans.map(([f, c]) => el('figure', {}, [
+      el('img', { src: `img/plan-${f}.jpg`, width: 838, height: 880, alt: `Plan ${u.id}, ${c.toLowerCase()}` }),
+      u.plans.length > 1 ? el('figcaption', { text: c }) : null ]))),
+    u.status !== 'vandut' ? el('a', { class: 'wa', href: `https://wa.me/${WA}?text=${encodeURIComponent(msg)}`, target: '_blank', rel: 'noopener', text: 'Scrie-ne pe WhatsApp' }) : null,
+    u.status !== 'vandut' ? el('p', { class: 'msg', text: `Mesajul e deja scris: „${msg}”.` }) : null,
+    u.status === 'vandut' && others.length ? el('p', { class: 'others' }, [u.rooms ? `Disponibile, tot cu ${u.rooms} camere: ` : 'Apartamente disponibile: ',
+      ...others.slice(0, 6).map(o => el('button', { type: 'button', text: o.id, on: { click: () => select(o.id) } }))]) : null,
+    el('div', { class: 'admin' }, [el('label', { for: 'status', text: 'Stare' }), pick,
+      el('p', { text: 'Doar în machetă. Pe site, starea se schimbă din administrare, iar clădirea și lista se actualizează singure.' })])
+  ].filter(Boolean));
+  list.hidden = true; box.hidden = false;
+}
+
+function select(id) {
+  selected = id; hovered = null;
+  if (id && BY[id].view !== view) view = BY[id].view;
+  paint(); detail();
+  if (id && matchMedia('(max-width: 900px)').matches) {
+    const side = document.getElementById('side');
+    side.style.scrollMarginTop = document.querySelector('.stage').offsetHeight + 12 + 'px';   // the render stays pinned above
+    side.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+  }
+}
+
+for (const b of document.querySelectorAll('#views button')) b.addEventListener('click', () => {
+  view = b.dataset.view; if (selected && BY[selected].view !== view) { selected = null; detail(); }
+  // First visit to the street side: start on the day render and let it turn to evening once.
+  if (view === 'strada' && !seenStreet && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    seenStreet = true; time = 'zi'; paint();
+    setTimeout(() => { if (view === 'strada' && time === 'zi') { time = 'seara'; paint(); } }, 700);
+    return;
+  }
+  paint();
+});
+for (const b of document.querySelectorAll('#times button')) b.addEventListener('click', () => { time = b.dataset.time; paint(); });
+for (const b of document.querySelectorAll('#filters button')) b.addEventListener('click', () => { filter = b.dataset.f; paint(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && selected) select(null); });
+paint();
+</script>
+</body>
+</html>
